@@ -27,6 +27,18 @@ Aplicação web interna para centralizar reclamações, consultas, prazos e indi
 
 A versão demonstrativa é independente do ambiente institucional e não contém dados reais. A divulgação do código e de materiais institucionais depende da autorização correspondente.
 
+### JamSpam — projeto em desenvolvimento
+
+Aplicação que investiga características de pull requests suspeitos ou com sinais de spam no GitHub. Experimentos de integração com Probot, extração de características e aprendizado de máquina.
+
+`Python` · `Node.js` · `Probot` · `TensorFlow` · `TensorFlow.js`
+
+### Site informativo de atendimento ao consumidor
+
+Projeto web com canais de atendimento, orientações e quiz educativo.
+
+[Ver repositório público](https://github.com/DevSecOps1224/Procon-Site-) · `HTML` · `CSS` · `JavaScript`
+
 ### Projeto de redes matriz–filial
 
 Projeto acadêmico de segmentação de redes, endereçamento IPv4/VLSM, VLANs, roteamento e comunicação entre unidades em ambiente simulado.
