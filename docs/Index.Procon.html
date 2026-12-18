@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demonstração interativa | Controle de atendimentos</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #14233b;
+      --muted: #53667d;
+      --green: #1449a5;
+      --line: #d9e3ef;
+      --paper: #fff;
+      --background: #edf2f8;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.05; letter-spacing: -.04em; }
+    h2 { font-size: 1.3rem; }
+    .wrap { width: min(1080px, calc(100% - 32px)); margin-inline: auto; }
+    header { padding: 38px 0; background: #0b1932; color: white; }
+    header p { margin-top: 12px; color: #c9d9ee; }
+    header .tag { display: inline-block; margin: 0 0 12px; color: #78e6ff; font-weight: 700; }
+    main { padding-block: 26px 44px; }
+    .toolbar, .fields { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+    .toolbar { margin-bottom: 18px; }
+    label { display: grid; gap: 4px; font-size: .9rem; font-weight: 650; }
+    button, select, input { font: inherit; color: inherit; }
+    select, input, button { min-height: 42px; border: 1px solid #a6bad0; border-radius: 8px; padding: 7px 10px; background: white; }
+    button { cursor: pointer; font-weight: 650; }
+    button:hover { background: #e0ebf8; }
+    button.primary { background: var(--green); color: white; border-color: var(--green); }
+    button.primary:hover { background: #1c3e80; }
+    :focus-visible { outline: 3px solid #146bc3; outline-offset: 3px; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+    .metric, .panel { border: 1px solid var(--line); border-radius: 15px; background: var(--paper); }
+    .metric { padding: 13px; color: var(--muted); }
+    .metric strong { display: block; font-size: 1.6rem; color: var(--ink); }
+    .panel { padding: 18px; margin-bottom: 14px; }
+    .panel h2, .panel .hint { margin-bottom: 12px; }
+    .hint, .role-note { color: var(--muted); }
+    .role-note { margin: -5px 0 14px; }
+    .table-area { overflow-x: auto; }
+    table { width: 100%; min-width: 760px; border-collapse: collapse; text-align: left; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    th { font-size: .88rem; color: var(--muted); }
+    td button { margin: 3px 6px 3px 0; font-size: .86rem; }
+    .status { display: inline-block; border-radius: 99px; padding: 3px 9px; background: #e1ebfa; font-size: .86rem; white-space: nowrap; }
+    .pendente { background: #ffedcf; color: #663c11; }
+    .message { min-height: 1.5em; margin-top: 12px; color: var(--green); font-weight: 650; }
+
+    @media (max-width: 620px) {
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .fields > *, .toolbar > * { flex: 1 1 145px; min-width: 0; }
+    }
+      .topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+    .navlink{color:#b9d6ee;text-decoration:none;font-size:.9rem;font-weight:650}
+    .navlink:hover{color:#fff;text-decoration:underline}
+    header{padding:24px 0 36px}
+    .metrics .metric{border-top:3px solid #9fb3d3}
+    .metrics .metric:nth-child(3){border-top-color:#e7a94d}
+    .metrics .metric:nth-child(4){border-top-color:#34a59e}
+    th{background:#f2f6fb}
+    .panel{box-shadow:0 4px 18px #152b4a09}
+    .foot{color:var(--muted);padding:0 0 25px;font-size:.85rem}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar"><a class="navlink" href="index.html#projetos">← Voltar ao portfólio</a><span class="tag" style="margin:0">Demonstração · Dados fictícios</span></div>
+      <h1>Controle de respostas</h1>
+      <p>Explore o acompanhamento de casos, prazos e retornos de fornecedores. Esta simulação roda inteiramente no navegador, sem conexão com o sistema institucional.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <label>Visão do sistema
+        <select id="perfil" aria-describedby="nota-perfil">
+          <option value="atendente">Atendente de exemplo</option>
+          <option value="chefia">Chefia de exemplo</option>
+        </select>
+      </label>
+      <label>Situação
+        <select id="filtro">
+          <option value="todos">Todos os casos</option>
+          <option value="pendencias">Pendências de prazo</option>
+          <option value="aguardando">Aguardando resposta</option>
+          <option value="respondido">Respondidos</option>
+          <option value="sem-resposta">Encerrados sem resposta</option>
+        </select>
+      </label>
+      <button type="button" id="restaurar">Restaurar exemplos</button>
+    </div>
+    <p class="role-note" id="nota-perfil">Perfis simulados. A visão de chefia exibe os casos de toda a equipe.</p>
+
+    <div class="metrics" aria-label="Resumo da visão selecionada">
+      <div class="metric"><strong id="total">0</strong>Casos</div>
+      <div class="metric"><strong id="aguardando">0</strong>Aguardando</div>
+      <div class="metric"><strong id="pendencias">0</strong>Pendências de prazo</div>
+      <div class="metric"><strong id="respondidos">0</strong>Respondidos</div>
+    </div>
+
+    <section class="panel" aria-labelledby="novo-titulo">
+      <h2 id="novo-titulo">Novo caso fictício</h2>
+      <form id="novo" class="fields">
+        <label>Consumidor
+          <select name="consumidor">
+            <option>Consumidor Demo A</option>
+            <option>Consumidor Demo B</option>
+            <option>Consumidor Demo C</option>
+          </select>
+        </label>
+        <label>Fornecedor
+          <select name="fornecedor">
+            <option>Loja Exemplo</option>
+            <option>Operadora Exemplo</option>
+            <option>Assistência Exemplo</option>
+          </select>
+        </label>
+        <label>Assunto
+          <select name="assunto">
+            <option>Entrega pendente</option>
+            <option>Estorno</option>
+            <option>Garantia</option>
+            <option>Cobrança</option>
+          </select>
+        </label>
+        <label>Prazo em dias
+          <input type="number" name="dias" value="10" min="0" max="365" step="1" required>
+        </label>
+        <label>Contagem
+          <select name="tipo">
+            <option value="uteis">Dias úteis</option>
+            <option value="corridos">Dias corridos</option>
+          </select>
+        </label>
+        <button class="primary" type="submit">Cadastrar caso</button>
+      </form>
+      <p class="message" id="mensagem" role="status"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="casos-titulo">
+      <h2 id="casos-titulo">Acompanhamento de casos</h2>
+      <p class="hint">Nos casos aguardando retorno, você pode registrar uma resposta ou encerrar sem resposta.</p>
+      <div class="table-area" tabindex="0" role="region" aria-label="Tabela de casos fictícios">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Caso e consumidor</th>
+              <th scope="col">Fornecedor</th>
+              <th scope="col">Assunto</th>
+              <th scope="col">Atendente</th>
+              <th scope="col">Prazo</th>
+              <th scope="col">Situação</th>
+              <th scope="col">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="casos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap foot">O cadastro é apenas simulado e não é persistido. Nenhum dado real é utilizado. <a href="index.html#projetos">Conheça o projeto completo.</a></footer>
+
+  <script>
+    const perfil = document.getElementById('perfil');
+    const filtro = document.getElementById('filtro');
+    const tabela = document.getElementById('casos');
+    const formulario = document.getElementById('novo');
+    const mensagem = document.getElementById('mensagem');
+    const dataBR = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' });
+
+    function inicioDoDia() {
+      const agora = new Date();
+      return Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate());
+    }
+
+    function calcularPrazo(inicio, dias, uteis) {
+      const data = new Date(inicio);
+      let restantes = dias;
+      while (restantes > 0) {
+        data.setUTCDate(data.getUTCDate() + 1);
+        const semana = data.getUTCDay();
+        if (!uteis || (semana >= 1 && semana <= 5)) restantes -= 1;
+      }
+      return data.getTime();
+    }
+
+    function exemplos() {
+      const hoje = inicioDoDia();
+      const dia = 86400000;
+      return [
+        { id: 1, consumidor: 'Consumidor Demo A', fornecedor: 'Loja Exemplo', assunto: 'Estorno', atendente: 'Equipe Demo A', prazo: hoje - 2 * dia, status: 'aguardando' },
+        { id: 2, consumidor: 'Consumidor Demo B', fornecedor: 'Operadora Exemplo', assunto: 'Cobrança', atendente: 'Equipe Demo A', prazo: hoje, status: 'aguardando' },
+        { id: 3, consumidor: 'Consumidor Demo C', fornecedor: 'Assistência Exemplo', assunto: 'Garantia', atendente: 'Equipe Demo A', prazo: hoje + 4 * dia, status: 'respondido' },
+        { id: 4, consumidor: 'Consumidor Demo C', fornecedor: 'Loja Exemplo', assunto: 'Entrega pendente', atendente: 'Equipe Demo B', prazo: hoje + 5 * dia, status: 'aguardando' }
+      ];
+    }
+
+    let casos = exemplos();
+    let proximoId = 5;
+
+    function pendente(caso, hoje) {
+      return caso.status === 'aguardando' && caso.prazo <= hoje;
+    }
+
+    function textoStatus(caso, hoje) {
+      if (caso.status === 'respondido') return 'Respondido';
+      if (caso.status === 'sem-resposta') return 'Sem resposta';
+      if (caso.prazo < hoje) return 'Prazo vencido';
+      if (caso.prazo === hoje) return 'Vence hoje';
+      return 'Aguardando';
+    }
+
+    function renderizar() {
+      const hoje = inicioDoDia();
+      const visiveis = casos.filter(caso => perfil.value === 'chefia' || caso.atendente === 'Equipe Demo A');
+      const filtrados = visiveis.filter(caso => {
+        if (filtro.value === 'todos') return true;
+        if (filtro.value === 'pendencias') return pendente(caso, hoje);
+        return caso.status === filtro.value;
+      });
+
+      document.getElementById('total').textContent = visiveis.length;
+      document.getElementById('aguardando').textContent = visiveis.filter(caso => caso.status === 'aguardando').length;
+      document.getElementById('pendencias').textContent = visiveis.filter(caso => pendente(caso, hoje)).length;
+      document.getElementById('respondidos').textContent = visiveis.filter(caso => caso.status === 'respondido').length;
+      tabela.replaceChildren();
+
+      if (filtrados.length === 0) {
+        const celula = tabela.insertRow().insertCell();
+        celula.colSpan = 7;
+        celula.textContent = 'Nenhum caso corresponde ao filtro.';
+        return;
+      }
+
+      for (const caso of filtrados) {
+        const linha = tabela.insertRow();
+        const identificador = 'DEMO-' + String(caso.id).padStart(3, '0');
+        const dados = [identificador + ' · ' + caso.consumidor, caso.fornecedor, caso.assunto, caso.atendente, dataBR.format(caso.prazo)];
+        for (const valor of dados) linha.insertCell().textContent = valor;
+
+        const selo = document.createElement('span');
+        selo.className = pendente(caso, hoje) ? 'status pendente' : 'status';
+        selo.textContent = textoStatus(caso, hoje);
+        linha.insertCell().append(selo);
+
+        const acoes = linha.insertCell();
+        if (caso.status !== 'aguardando') {
+          acoes.textContent = '—';
+          continue;
+        }
+
+        const opcoes = [
+          ['Registrar resposta', 'respondido', 'Resposta registrada'],
+          ['Encerrar sem resposta', 'sem-resposta', 'Caso encerrado sem resposta']
+        ];
+        for (const [rotulo, status, confirmacao] of opcoes) {
+          const botao = document.createElement('button');
+          botao.type = 'button';
+          botao.textContent = rotulo;
+          botao.setAttribute('aria-label', rotulo + ' para ' + identificador);
+          botao.addEventListener('click', () => {
+            caso.status = status;
+            renderizar();
+            filtro.focus();
+            mensagem.textContent = confirmacao + ' em ' + identificador + '.';
+          });
+          acoes.append(botao);
+        }
+      }
+    }
+
+    formulario.addEventListener('submit', evento => {
+      evento.preventDefault();
+      const dados = new FormData(formulario);
+      casos.unshift({
+        id: proximoId++,
+        consumidor: dados.get('consumidor'),
+        fornecedor: dados.get('fornecedor'),
+        assunto: dados.get('assunto'),
+        atendente: 'Equipe Demo A',
+        prazo: calcularPrazo(inicioDoDia(), Number(dados.get('dias')), dados.get('tipo') === 'uteis'),
+        status: 'aguardando'
+      });
+      filtro.value = 'todos';
+      renderizar();
+      mensagem.textContent = 'Caso fictício cadastrado. Dias úteis consideram segunda a sexta, sem calendário de feriados.';
+    });
+
+    perfil.addEventListener('change', renderizar);
+    filtro.addEventListener('change', renderizar);
+    document.getElementById('restaurar').addEventListener('click', () => {
+      casos = exemplos();
+      proximoId = 5;
+      perfil.value = 'atendente';
+      filtro.value = 'todos';
+      formulario.reset();
+      renderizar();
+      mensagem.textContent = 'Exemplos restaurados.';
+    });
+
+    renderizar();
+  </script>
+</body>
+</html>

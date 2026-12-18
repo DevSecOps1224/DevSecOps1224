@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfólio de Ítalo Henrique: desenvolvimento de software, infraestrutura e segurança da informação. Projetos, competências e experiência.">
+<meta name="theme-color" content="#0a1221">
+<title>Ítalo Henrique — Portfólio de tecnologia</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1221;--panel:#101e31;--panel2:#14243a;--line:#263a52;--text:#ecf4ff;--muted:#a9bed4;--accent:#72e5f5;--blue:#91adff;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;color:var(--text);background:var(--bg);font:16px/1.65 "Segoe UI",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}a:hover{color:var(--accent)}h1,h2,h3,p{margin:0}p{color:var(--muted)}.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}.skip{position:absolute;top:-100px;left:12px;background:var(--accent);color:var(--bg);padding:12px;z-index:30}.skip:focus{top:12px}
+header{position:sticky;top:0;z-index:10;background:#0a1221f2;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}nav{display:flex;justify-content:space-between;align-items:center;min-height:71px;gap:20px}.brand{font-size:1.02rem;font-weight:800;white-space:nowrap}.brand strong{color:var(--accent)}.nav-links{display:flex;align-items:center;gap:24px;font-size:.92rem;color:var(--muted)}.nav-github{padding:7px 13px;border:1px solid var(--line);border-radius:8px;color:var(--text)}
+.hero{padding:clamp(58px,10vw,120px) 0 72px;display:grid;grid-template-columns:1.4fr .75fr;gap:clamp(32px,6vw,80px);align-items:center}.role{font-size:1rem;font-weight:700;color:var(--accent);margin-bottom:15px}.hero h1{font-size:clamp(3.5rem,8vw,7rem);letter-spacing:-.075em;line-height:.95;font-weight:760;margin-bottom:26px}.hero h1 span{color:#8acaf1}.intro{max-width:62ch;font-size:1.12rem;line-height:1.75}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:26px}.button{display:inline-flex;align-items:center;gap:12px;justify-content:center;min-height:48px;padding:11px 19px;border-radius:9px;border:1px solid var(--line);font-weight:700;font-size:.95rem}.button.primary{background:var(--accent);color:#0b2530;border-color:var(--accent)}.button.primary:hover{background:#a4f1fb;color:#0b2530}.button.secondary{color:var(--text)}.button.secondary:hover{border-color:var(--accent);color:var(--accent)}
+.focus{border:1px solid var(--line);border-radius:18px;padding:28px;background:linear-gradient(145deg,#142942,#0f1b2c);box-shadow:0 22px 70px #0003}.focus h2{font-size:1.1rem;margin-bottom:16px}.focus-item{padding:16px 0;border-top:1px solid var(--line)}.focus-item b{display:block;color:var(--text);font-size:1.02rem}.focus-item p{font-size:.91rem;margin-top:3px}.focus-item:last-child{padding-bottom:0}
+section{padding:56px 0;border-top:1px solid var(--line)}.section-title{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.05em;line-height:1.12;margin-bottom:25px}.featured{display:grid;grid-template-columns:1fr 1.02fr;gap:32px;padding:clamp(23px,4vw,36px);border:1px solid #41617d;background:linear-gradient(145deg,#162b43,#101e31 80%);border-radius:18px;align-items:center;margin-bottom:16px}.eyebrow{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:750;margin-bottom:9px}.featured h3{font-size:clamp(1.85rem,3vw,2.5rem);letter-spacing:-.045em;line-height:1.17;margin-bottom:12px}.featured p{max-width:60ch}.feature-list{margin:15px 0 0;padding-left:20px;color:var(--muted);font-size:.92rem}.feature-list li{margin:5px 0}.feature-list li::marker{color:var(--accent)}
+.project-image{display:block;color:#172b44;background:#f0f5fb;border-radius:12px;overflow:hidden;border:1px solid #6a8aad;box-shadow:0 18px 36px #0004}.project-image:hover{color:#172b44;border-color:var(--accent)}.mock-head{padding:14px 17px;background:#101f3a;color:#e8f1fe;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.82rem}.mock-head b{font-weight:750}.mock-head small{color:#91deed}.mock-body{padding:17px}.mock-kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}.mock-kpi div{background:white;border:1px solid #d7e1ed;border-radius:7px;padding:9px 10px;font-size:.74rem;color:#52657d}.mock-kpi b{display:block;color:#203c62;font-size:1.4rem;line-height:1.2}.mock-table{width:100%;border-collapse:collapse;background:white;font-size:.74rem}.mock-table th,.mock-table td{text-align:left;padding:9px 7px;border-bottom:1px solid #e0e8f1}.mock-table th{color:#405873;background:#e4ecf8}.mock-table td:last-child{font-weight:650}.mock-warning{color:#94480b}.mock-ok{color:#157267}.mock-await{color:#204d89}.mock-cta{display:block;color:#1449a5;font-weight:750;margin-top:13px;font-size:.82rem}.image-caption{font-size:.8rem;color:var(--muted);margin-top:10px}.stack{display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:16px 0 0;list-style:none}.stack li{font-family:Consolas,monospace;font-size:.8rem;border:1px solid #385570;color:#c8ddf0;background:#101e31;padding:4px 9px;border-radius:6px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:24px;display:flex;flex-direction:column;align-items:flex-start}.card h3{font-size:1.25rem;line-height:1.3;margin-bottom:9px}.card p{font-size:.95rem}.card details{width:100%;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.card details p{margin-top:10px}.card summary{cursor:pointer;color:var(--accent);font-size:.9rem;font-weight:650}.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.skills .card{min-height:190px}.skill-code{color:var(--accent);font:700 .82rem/1.2 Consolas,monospace;margin-bottom:12px}.timeline{border-left:1px solid #40607d;margin-left:9px;padding-left:28px}.timeline article{position:relative;padding:2px 0 28px}.timeline article:last-child{padding-bottom:0}.timeline article::before{content:"";position:absolute;left:-34px;top:7px;width:10px;height:10px;background:var(--accent);border:2px solid var(--bg);border-radius:50%;box-shadow:0 0 0 2px #3e6b83}.timeline h3{font-size:1.2rem;margin:3px 0 7px}.timeline p{max-width:85ch}.small{font-size:.82rem;color:var(--accent);font-weight:600}.contact{display:flex;align-items:center;justify-content:space-between;gap:24px}.contact .actions{margin:0}.contact h2{margin-bottom:10px}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.85rem}.footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.hero,.featured{grid-template-columns:1fr}.hero{padding-top:60px;gap:32px}.focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:20px}.focus h2{grid-column:1/-1;margin:0}.focus-item{padding:0;border-top:0}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.project-image{max-width:740px}.featured{gap:22px}}
+@media(max-width:650px){.wrap{width:calc(100% - 30px)}header{position:static}nav{padding:13px 0;flex-wrap:wrap;gap:10px;min-height:0}.nav-links{gap:14px;font-size:.85rem;flex-wrap:wrap}.nav-github{padding:5px 9px}.hero h1{font-size:clamp(3.4rem,14vw,5.4rem)}.hero{padding:45px 0}.focus,.grid,.skills{grid-template-columns:1fr}.focus-item{padding-top:12px;border-top:1px solid var(--line)}.skills .card{min-height:0}section{padding:38px 0}.contact{align-items:flex-start;flex-direction:column}.featured,.card{padding:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="inicio">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header><nav class="wrap" aria-label="Navegação principal">
+<a class="brand" href="#inicio">Ítalo <strong>Henrique.</strong></a>
+<div class="nav-links"><a href="#projetos">Projetos</a><a href="#competencias">Competências</a><a href="#trajetoria">Trajetória</a><a class="nav-github" href="https://github.com/DevSecOps1224" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+</nav></header>
+<main class="wrap" id="conteudo">
+<div class="hero">
+ <div><p class="role">Analista de sistemas · Desenvolvedor de software</p><h1>Ítalo<br><span>Henrique</span></h1>
+ <p class="intro">Estudante de Sistemas de Informação na IESGO, com experiência em desenvolvimento, suporte técnico e infraestrutura. Construo soluções que conectam software, redes e segurança da informação.</p>
+ <div class="actions"><a class="button primary" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a><a class="button secondary" href="https://github.com/DevSecOps1224" target="_blank" rel="noopener noreferrer">Meu GitHub <span aria-hidden="true">↗</span></a></div></div>
+ <aside class="focus" aria-label="Áreas de atuação"><h2>Áreas de atuação</h2><div class="focus-item"><b>Desenvolvimento</b><p>Aplicações web, automação e integração de sistemas.</p></div><div class="focus-item"><b>Infraestrutura</b><p>Redes, servidores, virtualização e suporte técnico.</p></div><div class="focus-item"><b>Segurança e dados</b><p>Controle de acesso, auditoria, SQL e indicadores.</p></div></aside>
+</div>
+<section id="projetos">
+ <h2 class="section-title">Projetos selecionados</h2>
+ <article class="featured">
+  <div><p class="eyebrow">Aplicação web · Projeto institucional</p><h3>Sistema de gestão de atendimentos — PROCON</h3><p>Intranet para acompanhar reclamações, consultas, prazos e indicadores, do cadastro ao acompanhamento dos retornos.</p>
+  <ul class="feature-list"><li>Importação de PDFs textuais com revisão antes do cadastro.</li><li>Controle de acesso por perfil, sessões e auditoria.</li><li>Painel de produtividade, exportação Excel e lixeira.</li><li>Implantação Windows em rede interna e rotinas de backup.</li></ul>
+  <ul class="stack" aria-label="Tecnologias"><li>Python</li><li>Flask</li><li>SQLite</li><li>JavaScript</li><li>PowerShell</li><li>PyMuPDF</li></ul>
+  <div class="actions"><a class="button primary" href="Index.Procon.html">Experimentar demonstração <span aria-hidden="true">↗</span></a></div></div>
+  <div><a href="Index.Procon.html" class="project-image" aria-label="Abrir demonstração interativa">
+  <div class="mock-head"><b>Controle de atendimentos</b><small>Visão da chefia · Exemplo</small></div>
+  <div class="mock-body"><div class="mock-kpi"><div><b>4</b>Casos</div><div><b>3</b>Aguardando</div><div><b>2</b>Pendências</div><div><b>1</b>Respondido</div></div>
+  <table class="mock-table"><thead><tr><th scope="col">Caso fictício</th><th scope="col">Assunto</th><th scope="col">Situação</th></tr></thead><tbody><tr><td>DEMO-001</td><td>Estorno</td><td class="mock-warning">Prazo vencido</td></tr><tr><td>DEMO-002</td><td>Cobrança</td><td class="mock-warning">Vence hoje</td></tr><tr><td>DEMO-003</td><td>Garantia</td><td class="mock-ok">Respondido</td></tr><tr><td>DEMO-004</td><td>Entrega</td><td class="mock-await">Aguardando</td></tr></tbody></table><span class="mock-cta">Testar a interface interativa ↗</span></div>
+  </a><p class="image-caption">Demonstração simplificada, com dados fictícios e sem conexão ao sistema institucional. O código institucional permanece privado.</p></div>
+ </article>
+ <div class="grid">
+  <article class="card"><p class="eyebrow">Projeto próprio em desenvolvimento</p><h3>JamSpam</h3><p>Identificação de pull requests suspeitos ou com características de spam no GitHub.</p><ul class="stack"><li>Python</li><li>Node.js</li><li>Probot</li><li>TensorFlow</li><li>TensorFlow.js</li></ul><details><summary>Como funciona</summary><p>Integração ao GitHub por Probot, processamento de pull requests, extração de características e experimentação com modelos de aprendizado de máquina.</p></details></article>
+  <article class="card"><p class="eyebrow">Desenvolvimento web</p><h3>Site informativo do PROCON</h3><p>Canais de atendimento, documentos necessários e orientações sobre direitos do consumidor, incluindo um quiz educativo.</p><ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><div class="actions"><a class="button secondary" href="https://github.com/DevSecOps1224/Procon-Site-" target="_blank" rel="noopener noreferrer">Código no GitHub ↗</a></div></article>
+  <article class="card"><p class="eyebrow">Projeto acadêmico · Redes</p><h3>Conectividade matriz–filial</h3><p>Planejamento de comunicação entre unidades com segmentação por setor e endereçamento IPv4.</p><ul class="stack"><li>Packet Tracer</li><li>VLSM</li><li>VLAN</li><li>PPP</li></ul><details><summary>Escopo técnico</summary><p>Trunks 802.1Q, roteamento estático, enlace WAN e autenticação CHAP em ambiente simulado.</p></details></article>
+  <article class="card"><p class="eyebrow">Laboratório acadêmico · Segurança</p><h3>Segurança de aplicações web</h3><p>Estudo de vulnerabilidades, análise de registros de acesso e documentação de achados em ambientes virtuais controlados.</p><ul class="stack"><li>Kali Linux</li><li>Nmap</li><li>Análise de logs</li></ul><details><summary>Escopo técnico</summary><p>Reconhecimento de serviços e avaliação de segurança de aplicações em laboratório, com foco em análise, evidências e recomendações de proteção.</p></details></article>
+  <article class="card"><p class="eyebrow">Projeto acadêmico · Dados</p><h3>Análise de pedidos e entregas</h3><p>Modelagem de informações e indicadores de pedidos, produtos, restaurantes e entregas.</p><ul class="stack"><li>Power BI</li><li>DAX</li><li>Modelagem relacional</li></ul><details><summary>Escopo técnico</summary><p>Relacionamentos entre fatos e dimensões, elaboração de medidas e visualizações de indicadores operacionais.</p></details></article>
+ </div>
+</section>
+<section id="competencias">
+ <h2 class="section-title">Competências técnicas</h2>
+ <div class="skills">
+ <article class="card"><span class="skill-code">DESENVOLVIMENTO</span><h3>Aplicações e automação</h3><p>Python, Flask, JavaScript, Node.js, HTML, CSS, APIs, Git e scripts.</p></article>
+ <article class="card"><span class="skill-code">DADOS</span><h3>Bancos e BI</h3><p>SQL, MySQL, SQLite, modelagem relacional, Power BI e DAX.</p></article>
+ <article class="card"><span class="skill-code">REDES</span><h3>Infraestrutura</h3><p>TCP/IP, IPv4, VLANs, DHCP, mDNS, VLSM, roteamento e diagnóstico de conectividade.</p></article>
+ <article class="card"><span class="skill-code">SEGURANÇA</span><h3>Proteção e auditoria</h3><p>Controle de acesso, análise de logs e estudos de vulnerabilidades em ambientes controlados.</p></article>
+ <article class="card"><span class="skill-code">OPERAÇÕES</span><h3>Sistemas e suporte</h3><p>Windows, Linux, VMware, VirtualBox, manutenção e configuração de computadores.</p></article>
+ <article class="card"><span class="skill-code">ENTREGA</span><h3>Implantação e continuidade</h3><p>Waitress, PowerShell, agendamento de tarefas, backup SQLite e monitoramento.</p></article>
+ </div>
+</section>
+<section id="trajetoria">
+ <h2 class="section-title">Trajetória profissional e acadêmica</h2>
+ <div class="timeline">
+ <article><p class="small">Experiência profissional</p><h3>PROCON · Tecnologia da Informação</h3><p>Atuação em análise de sistemas, desenvolvimento, suporte técnico e infraestrutura, com manutenção e configuração de equipamentos e atendimento a demandas internas.</p></article>
+ <article><p class="small">Experiência profissional</p><h3>Exército Brasileiro · Redes</h3><p>Atuação na área de redes de computadores.</p></article>
+ <article><p class="small">Experiência acadêmica</p><h3>LADS · IESGO</h3><p>Participação em equipe de projetos tecnológicos, colaborando no desenvolvimento de soluções e aplicação prática dos conhecimentos de Sistemas de Informação.</p></article>
+ <article><p class="small">Formação</p><h3>Sistemas de Informação · IESGO</h3><p>Formação em andamento, com projetos nas áreas de desenvolvimento de software, redes e segurança da informação.</p></article>
+ </div>
+</section>
+<section class="contact" aria-labelledby="contato">
+ <div><h2 class="section-title" id="contato">Vamos conectar?</h2><p>Acompanhe meus projetos, estudos e evolução profissional no GitHub.</p></div><div class="actions"><a class="button primary" href="https://github.com/DevSecOps1224" target="_blank" rel="noopener noreferrer">DevSecOps1224 ↗</a></div>
+</section>
+</main>
+<footer><div class="wrap footer-row"><span>Ítalo Henrique · Portfólio de tecnologia</span><a href="#inicio">Voltar ao início ↑</a></div></footer>
+</body>
+</html>

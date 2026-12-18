@@ -1,0 +1,21 @@
+PORTFÓLIO DE ÍTALO HENRIQUE
+==========================
+Abra index.html no navegador. preview.html redireciona para a nova página.
+Index.Procon.html é a demonstração interativa com dados fictícios.
+Nenhum dado de consumidores, senha, banco real ou PDF acompanha o ZIP.
+
+Para atualizar no Windows:
+1. Faça backup dos arquivos preview.html e Index.Procon.html atuais.
+2. Extraia este ZIP em uma pasta separada. Abra index.html para testar.
+3. Se estiver aprovado, copie os três HTMLs para a pasta Portifolio.
+   Não altere a pasta PROCON SISTEMA.
+
+O GitHub pessoal é DevSecOps1224. A demonstração não é uma cópia da intranet;
+ela simula somente cadastro, filtro, perfis e mudança de situação dos casos.
+O repositório do sistema institucional permanece privado.
+Antes de publicar, confira autorização para mencionar o órgão e experiências.
+O arquivo index.html pode ser usado como página inicial no GitHub Pages.
+
+Verificações realizadas: sintaxe JavaScript, links locais, IDs e integridade do ZIP.
+O navegador de testes local não iniciou, então a revisão visual/interativa final
+deve ser realizada no seu navegador.
